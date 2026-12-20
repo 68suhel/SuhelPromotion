@@ -937,7 +937,7 @@ function drawCheck() {
 drawCheck();
 
 /* ---------- committee notes (Google Apps Script web app) ---------- */
-const NOTES = '';
+const NOTES = 'https://script.google.com/macros/s/AKfycbwkFdSipqTVKreFZRiCIE506oFkXmLJRj0DX86HWjq3fGp7vzuyPkIXcPLp9QZnp6HtWw/exec';
 let ntLoaded = 0;
 $('ntsec').innerHTML = ['عام', 'الملخص', 'جدول رقم (1)', ...T1.map((r, i) => `البحث ${i + 1}`), 'جدول رقم (2)', 'ملفات المعاملة', 'المسيرة العلمية والإدارية'].map(x => `<option>${x}</option>`).join('');
 function drawNotes(list) {
