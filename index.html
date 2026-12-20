@@ -909,7 +909,8 @@ $('keydocs').innerHTML = [[K.form,'استمارة الترقيات العلمي�
   .map(([id, t, s, ic]) => `<a class="key rv" href="${openUrl(byId[id])}" target="_blank" rel="noopener" data-f="${id}"><span class="tic">${ico(ic)}</span><span><b>${t}</b><small>${s}</small></span></a>`).join('')
   + `<a class="key rv" href="https://drive.google.com/drive/folders/${DATA.root}" target="_blank" rel="noopener"><span class="tic g">${ico('folder')}</span><span><b>المجلد الكامل في Google Drive</b><small>${DATA.count} ملفاً</small></span></a>`
   + (DATA.rar ? `<a class="key rv" href="https://drive.google.com/uc?export=download&id=${DATA.rar.i}" target="_blank" rel="noopener"><span class="tic g">${ico('dl')}</span><span><b>تنزيل المعاملة بصيغة RAR</b><small>ملف مضغوط واحد${DATA.rar.mb ? ` · الحجم <bdi>${DATA.rar.mb} MB</bdi>` : ''}</small></span></a>`
-    : `<a class="key rv" href="https://drive.google.com/drive/folders/${DATA.root}" target="_blank" rel="noopener"><span class="tic g">${ico('dl')}</span><span><b>تنزيل المعاملة كاملة</b><small>من Drive: زر «تنزيل» أعلى المجلد</small></span></a>`);
+    : `<a class="key rv" href="https://drive.google.com/drive/folders/${DATA.root}" target="_blank" rel="noopener"><span class="tic g">${ico('dl')}</span><span><b>تنزيل المعاملة كاملة</b><small>من Drive: زر «تنزيل» أعلى المجلد</small></span></a>`)
+  + `<a class="key rv" href="https://68suhel.github.io/SuhelPromotion/summary.pdf" target="_blank" rel="noopener" download="ملخص_المعاملة.pdf"><span class="tic g">${ico('doc')}</span><span><b>ملخص المعاملة PDF</b><small>صفحة A4 واحدة للمعاملة الورقية</small></span></a>`;
 
 
 /* ---------- quick checklist ---------- */
