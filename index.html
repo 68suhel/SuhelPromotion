@@ -372,6 +372,12 @@ background:radial-gradient(500px 260px at 100% 0%,#2a52e0 0,transparent 60%),lin
 .qrtx p{margin:0 0 8px;color:#c6d1fb;font-size:14.5px;line-height:1.7;max-width:560px}
 .qrlink{color:#FFD966;font-size:13px;direction:ltr;word-break:break-all}
 @media(max-width:900px){.qrbox{flex-direction:column;text-align:center;gap:14px;padding:18px}.qrimg{width:170px;height:170px}}
+.pstat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.sb{display:inline-flex;align-items:center;gap:5px;padding:3px 11px 3px 9px;border-radius:20px;font-size:12px;font-weight:800;border:1px solid}
+.sb.pub{background:#e7f8f0;border-color:#a9e6cb;color:#13804f}
+.sb.acc{background:#fff4d6;border-color:#f3d77a;color:#8a6200}
+.sb.ok{background:linear-gradient(135deg,#0B1A52,#1E3FAE);border-color:transparent;color:#FFD966}
+.sb.ev{background:#eef2ff;border-color:#c9d6ff;color:#1E3FAE}
 /* ================= STATS ================= */
 #stbtn{background:rgba(245,192,36,.14);border:1px solid rgba(245,192,36,.45);color:var(--gold2);border-radius:12px;padding:6px 14px;min-height:42px;display:flex;gap:8px;align-items:center;text-decoration:none;font-weight:700;font-size:14px}
 #stbtn:hover,#stbtn[aria-current]{background:var(--gold);color:#0B1A52}
@@ -885,10 +891,11 @@ $('papers').innerHTML = T1.map((r, i) => `<article class="paper ${r.cat} rv">
   <div class="pin">
     <div class="pnum">${i + 1}</div>
     <div>
+      <div class="pstat"><span class="sb ${r.acc ? 'acc' : 'pub'}">${ico(r.acc ? 'doc' : 'check', 14)}${r.acc ? 'مقبول للنشر' : 'منشور'}</span><span class="sb ${r.cat === 'if' ? 'ok' : 'ev'}" title="قرار لجنة الرصانة في كتابها المؤرخ 13/12/2026">${ico(r.cat === 'if' ? 'shield' : 'eye', 14)}رصين · ${r.cat === 'if' ? 'معتمد بدون تقييم (Scopus)' : 'يُرسل للتقييم'}</span></div>
       <h4 class="ptitle en">${esc(r.t)}</h4>
       <div class="pmeta">
         <span class="tag ${r.cat === 'if' ? 'gold' : ''}">${r.cat === 'if' ? 'معامل تأثير' : 'مجلة عالمية'}</span>
-        <span class="tag">${r.ty} · 2026</span>${r.acc ? '<span class="tag ok">مقبول للنشر</span>' : ''}
+        <span class="tag">${r.ty} · 2026</span>
         <span class="en">${esc(r.v)}</span>
       </div>
       <div class="pmeta" style="margin-top:8px"><span class="auth" title="${esc(r.a.join('، '))}">${r.a.map((_, j) => `<i class="${j === r.me ? 'me' : ''}"></i>`).join('')}</span>
